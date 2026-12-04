@@ -4,18 +4,19 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const pool = mysql.createPool({
-  host:               process.env.DB_HOST     || 'localhost',
-  port:               parseInt(process.env.PORT, 10) || 3306,
-  user:               process.env.DB_USER     || 'root',
-  password:           process.env.DB_PASSWORD || '',
-  database:           process.env.DB_NAME     || 'booksapp',
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.PORT, 10) || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'booksapp',
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
-  connectionLimit:    20,
-  queueLimit:         0,
-  enableKeepAlive:    true,
+  connectionLimit: 20,
+  queueLimit: 0,
+  enableKeepAlive: true,
   keepAliveInitialDelay: 0,
-  charset:            'utf8mb4',
-  timezone:           '+00:00',
+  charset: 'utf8mb4',
+  timezone: '+00:00',
 });
 
 export async function query(sql, params = []) {
